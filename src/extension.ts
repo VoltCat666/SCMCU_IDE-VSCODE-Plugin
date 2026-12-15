@@ -568,7 +568,7 @@ async function refreshProgrammerStatus(item: vscode.StatusBarItem, verbose: bool
                 : (d.mode === 'bootloader' ? `${localizedProgrammerName(d.name)} (${vscode.l10n.t('Boot')})` : localizedProgrammerName(d.name))).join(', ');
             tip = devs.map(d => d.kind === 'ice'
                 ? vscode.l10n.t(
-                    'Detected CMS-ICE6 simulator: {0}\nUSB VID 0x{1} / PID 0x{2}\nClose SCMCU IDE before programming because it can take control of the device.',
+                    'Detected HID simulator: {0}\nUSB VID 0x{1} / PID 0x{2}\nClose SCMCU IDE before programming because it can take control of the device.',
                     localizedProgrammerName(d.name), d.vidHex, d.pidHex
                 )
                 : vscode.l10n.t(
