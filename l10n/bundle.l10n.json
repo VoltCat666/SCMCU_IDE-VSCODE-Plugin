@@ -1,4 +1,8 @@
 {
+  "Invalid project configuration: {0}": "Invalid project configuration: {0}",
+  "Project is busy.": "Project is busy.",
+  "Select project": "Select project",
+  "Project unavailable. Select another project.": "Project unavailable. Select another project.",
   "The .scw file is missing a Device= entry.": "The .scw file is missing a Device= entry.",
   "No .scw project file was found, and scmcu.device is not configured. Enter a chip model in Settings > Extensions > SCMCU, or add a .scw file.": "No .scw project file was found, and scmcu.device is not configured. Enter a chip model in Settings > Extensions > SCMCU, or add a .scw file.",
   "[SCMCU] No .scw file found. Building in .scw-less mode (chip from scmcu.device; source files from scmcu.sourceFiles).": "[SCMCU] ⚠️ No .scw file found. Building in .scw-less mode (chip from scmcu.device; source files from scmcu.sourceFiles).",

@@ -1,4 +1,8 @@
 {
+  "Invalid project configuration: {0}": "工程配置无效：{0}",
+  "Project is busy.": "正在编译或下载，请稍后再试。",
+  "Select project": "选择工程",
+  "Project unavailable. Select another project.": "原工程已不可用，请重新选择工程。",
   "The .scw file is missing a Device= entry.": ".scw 中缺少 Device= 行",
   "No .scw project file was found, and scmcu.device is not configured. Enter a chip model in Settings > Extensions > SCMCU, or add a .scw file.": "未找到 .scw 工程文件，且未配置 scmcu.device。请在「设置 → 扩展 → SCMCU」中填写芯片型号，或放置 .scw 文件。",
   "[SCMCU] No .scw file found. Building in .scw-less mode (chip from scmcu.device; source files from scmcu.sourceFiles).": "[SCMCU] ⚠️ 未找到 .scw，启用「脱离 .scw」编译模式（芯片来自 scmcu.device，源文件来自 scmcu.sourceFiles）",

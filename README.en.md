@@ -45,7 +45,7 @@ end-to-end on real hardware, covering the SCMCU Writer programmer and the CMS-IC
 
 ## Getting Started
 
-1. Open a folder containing a `.scw` project file in VS Code
+1. Open a project folder or its parent in VS Code. If prompted, choose the `.scw` to use.
 2. On first use run `SCMCU: Detect Compiler Automatically` (or `Configure Compiler Directory`)
 3. Run `SCMCU: Build (Generate .hex + .scx)` — output lands in `build/`:
    - `<name>.hex`: Intel HEX program file
@@ -53,6 +53,25 @@ end-to-end on real hardware, covering the SCMCU Writer programmer and the CMS-IC
 4. Change hardware options (LVR, WDT, ...) → `SCMCU: Hardware Options` → select → save
 5. Switch chip → click the chip name in the status bar → select
 6. Manage sources → click "Sources" in the status bar, or run `SCMCU: Source File Manager` → add / remove / move up and down (order is compile order; do not shuffle it)
+
+## Multi-project workspaces
+
+The extension searches all workspace folders recursively for `.scw` files, including uppercase extensions. A single project is selected automatically. With multiple projects, the picker shows paths and remembers the last selection. Click the project name on the left of the status bar, run **SCMCU: Select Project**, or right-click a file and choose **Set as Current Project**. Opening a source file leaves the selection unchanged.
+
+- Creation, deletion and renames trigger a rescan. Use **SCMCU: Refresh Projects** to rescan manually. `scmcu.projectSearchExclude` skips `.git`, `.svn`, `node_modules` and `.scmcu` by default.
+- Selection is locked during builds and flashing. Switching closes the old chip and source panels. If the project disappears, select another one. With no projects, the existing source-only mode lets you choose a workspace folder.
+- Relative paths start at the selected file's directory. The `.scw` owns the device, configuration words and source order. Toolchain and programmer settings are shared.
+- Run **SCMCU: Open Current Project Configuration** and save as `.scmcu/<name>.json` beside the project, e.g. `.scmcu/app.json` for `app.scw`. JSON completion and type hints are provided. Omitted fields inherit VS Code settings.
+
+```json
+{
+  "sourceDirs": ["src", "drivers"],
+  "includeDirs": ["inc", "drivers/include"],
+  "outputName": "app"
+}
+```
+
+The default output is `build/`. Projects sharing a directory get separate subdirectories such as `build/app/`. An explicit relative `buildDir` in the project JSON takes precedence; choose distinct output paths. Rebuild before flashing after changing the project count or output settings.
 
 ## Building Without a `.scw` File
 
