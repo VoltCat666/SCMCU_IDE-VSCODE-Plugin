@@ -3,7 +3,7 @@
 **简体中文** | [English](README.en.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.12-orange.svg)](https://github.com/wanguyouy/SCMCU_IDE-VSCODE-Plugin/releases)
+[![Version](https://img.shields.io/badge/version-0.9.13-orange.svg)](https://github.com/wanguyouy/SCMCU_IDE-VSCODE-Plugin/releases)
 
 > **English TL;DR** — Compile SC8F/SC8P MCU projects in VS Code with the SCMCU_IDE (XC8) toolchain, and
 > flash them through an official Writer programmer **or** a CMS-ICE6 emulator — without opening the IDE or
@@ -432,6 +432,7 @@ VS Code 只在**界面语言不是英文**时这样显示（`isDefaultVariant()`
 
 | 版本 | 要点 |
 |---|---|
+| **v0.9.13** | 递归查找 `.scw` + 多工程切换与独立配置；修复 Windows 64 位 HID 枚举，改进 CMS-ICE8 PRO 识别 |
 | **v0.9.12** | 英文文档 `README.en.md`（与中文版 1:1）+ 中文 README 顶部英文 TL;DR；修正 `flashCount` 说明 |
 | **v0.9.11** | 中英双语本地化（`l10n`）：命令标题、设置项说明、webview、日志随 VS Code 显示语言切换 |
 | **v0.9.10** | 内置 Python 运行时（vsix 约 7 MB），装完即用，不需要系统 Python |
@@ -450,6 +451,13 @@ VS Code 只在**界面语言不是英文**时这样显示（`isDefaultVariant()`
 | **v0.6.x** | 可配置源码/头文件目录、错误跳转、CfgCRC/CfgSum 对齐、8 字符芯片名修复 |
 | **v0.3.x** | 芯片设置单例窗口、状态栏芯片切换与构建按钮 |
 | **v0.1.x** | 基础编译 + 硬件选项配置 + 编译器自动检测 |
+
+### v0.9.13 细节
+
+- 新增**多工程工作区**：递归查找各工作区文件夹下的 `.scw`，可从状态栏或右键菜单切换，自动记住上次选择。
+- 支持 `.scmcu/<工程名>.json` 独立配置，同目录多工程默认分开输出编译产物。
+- 修复 64 位 Windows 下 HID 设备枚举句柄截断导致的 `HID device 0925:0283 not found`。
+- 根据 USB 产品描述区分共用 `0925:0283` 的 CMS-ICE6 和 CMS-ICE8 PRO。已实测 ICE8 PRO 设备识别，烧录待验证。
 
 ### v0.9.12 细节
 

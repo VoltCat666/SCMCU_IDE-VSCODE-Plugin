@@ -3,7 +3,7 @@
 **English** | [简体中文](README.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.12-orange.svg)](https://github.com/wanguyouy/SCMCU_IDE-VSCODE-Plugin/releases)
+[![Version](https://img.shields.io/badge/version-0.9.13-orange.svg)](https://github.com/wanguyouy/SCMCU_IDE-VSCODE-Plugin/releases)
 
 **Repository (Gitee mirror is faster inside mainland China):**
 
@@ -445,6 +445,7 @@ Nothing breaks: command IDs are unique, handlers register once, and clicking eit
 
 | Version | Highlights |
 |---|---|
+| **v0.9.13** | Recursive `.scw` discovery + project switching and per-project settings; fixed 64-bit Windows HID enumeration and improved CMS-ICE8 PRO detection |
 | **v0.9.12** | English docs `README.en.md` (1:1 with the Chinese edition) + English TL;DR at the top of `README.md`; corrected the `flashCount` description |
 | **v0.9.11** | Chinese/English localization (`l10n`): command titles, setting descriptions, webviews and logs follow the VS Code display language |
 | **v0.9.10** | Bundled Python runtime (vsix ~7 MB), works right after install, no system Python needed |
@@ -463,6 +464,13 @@ Nothing breaks: command IDs are unique, handlers register once, and clicking eit
 | **v0.6.x** | Configurable source/include dirs, error navigation, CfgCRC/CfgSum alignment, 8-character chip name fix |
 | **v0.3.x** | Singleton hardware-options window, status bar chip switch and build button |
 | **v0.1.x** | Basic build + hardware options + automatic compiler detection |
+
+### v0.9.13 details
+
+- **Multi-project workspaces**: recursively discover `.scw` files across workspace folders, switch via the status bar or context menu, and remember the last selection.
+- Override settings in `.scmcu/<name>.json`. Projects sharing a folder get separate build directories by default.
+- Fixed HID enumeration handle truncation on 64-bit Windows that caused `HID device 0925:0283 not found`.
+- Use USB product descriptions to distinguish CMS-ICE6 and CMS-ICE8 PRO devices sharing `0925:0283`. ICE8 PRO detection was verified; flashing remains untested.
 
 ### v0.9.12 details
 
